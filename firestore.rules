@@ -1,0 +1,28 @@
+/* PINPOINT: REVISÃO DE SEGURANÇA FIRESTORE OK - [2026-03-31] */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Função para verificar se é você (Leandro)
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == "gestao.leandrotelles@gmail.com";
+    }
+
+    // Coleção de Leads: Público pode criar, mas só você pode ver
+    match /leads/{leadId} {
+      allow create: if true; 
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Configurações e Blog: Só você altera
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /blog_posts/{postId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

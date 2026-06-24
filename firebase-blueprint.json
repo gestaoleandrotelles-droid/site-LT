@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "blogPost": {
+      "title": "Blog Post",
+      "description": "An article for the blog.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the blog post." },
+        "slug": { "type": "string", "description": "The URL-friendly slug." },
+        "content": { "type": "string", "description": "The markdown content." },
+        "excerpt": { "type": "string", "description": "A short summary." },
+        "imageUrl": { "type": "string", "description": "URL of the cover image." },
+        "status": { "type": "string", "enum": ["published", "draft", "scheduled"] },
+        "publishDate": { "type": "string", "format": "date-time" },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "seoTitle": { "type": "string" },
+        "seoDescription": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "content", "status"]
+    },
+    "user": {
+      "title": "User",
+      "description": "A user of the admin panel.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "editor"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role"]
+    },
+    "media": {
+      "title": "Media",
+      "description": "Uploaded media files.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "name": { "type": "string" },
+        "altText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["url", "name"]
+    },
+    "lead": {
+      "title": "Lead",
+      "description": "Form submission lead.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "company": { "type": "string" },
+        "objective": { "type": "string" },
+        "source": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "createdAt"]
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Global site settings.",
+      "type": "object",
+      "properties": {
+        "headScripts": { "type": "string" },
+        "bodyScripts": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/blog_posts/{postId}": {
+      "schema": { "$ref": "#/entities/blogPost" },
+      "description": "Stores blog posts."
+    },
+    "/users/{userEmail}": {
+      "schema": { "$ref": "#/entities/user" },
+      "description": "Stores admin users, keyed by email."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/media" },
+      "description": "Stores media library metadata."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/lead" },
+      "description": "Stores form submissions."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/settings" },
+      "description": "Stores global settings like scripts."
+    }
+  }
+}
